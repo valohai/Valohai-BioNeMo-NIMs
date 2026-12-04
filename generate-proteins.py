@@ -19,6 +19,7 @@ if __name__ == "__main__":
     protgpt2 = pipeline('text-generation', model="nferruz/ProtGPT2")
     sequences = protgpt2("<|endoftext|>",
                         max_length=args.max_length,
+                        max_new_tokens=None,  # transformers 5 pipelines default to max_new_tokens=256, which overrides max_length
                         do_sample=True, top_k=args.top_k,
                         repetition_penalty=args.repetition_penalty,
                         num_return_sequences=args.num_return_sequences,

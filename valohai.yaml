@@ -39,12 +39,12 @@
         description: Micro batch size for inference
 - step:
     name: generate-proteins
-    image: nvidia/cuda:11.8.0-cudnn8-runtime-ubuntu22.04
+    image: nvidia/cuda:12.6.3-cudnn-runtime-ubuntu24.04
     environment: pro-trial-prod-oci-vm-gpu-a10-1
     command:
       - apt-get update && apt-get install -y python3-pip
-      - pip3 install torch==2.7.1+cu118 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-      - pip3 install -r requirements.txt
+      - pip3 install --break-system-packages torch==2.7.1+cu126 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+      - pip3 install --break-system-packages -r requirements.txt
       - python3 generate-proteins.py
     environment-variables:
       - name: WORK_DIR
@@ -72,7 +72,7 @@
         description: End-of-sequence token ID
 - step:
     name: evaluate-generated
-    image: docker.io/python:3.10
+    image: docker.io/python:3.12
     environment: pro-trial-prod-oci-vm-gpu-a10-1
     command:
       - pip install torch==2.7.1
@@ -87,7 +87,7 @@
         default: "datum://01993303-06cb-3ff9-30b6-a78467ddd67b"
 - step:
     name: visualize-similarity
-    image: docker.io/python:3.10
+    image: docker.io/python:3.12
     environment: pro-trial-prod-oci-vm-gpu-a10-1
     command:
       - pip install torch pandas scikit-learn matplotlib valohai-utils
@@ -106,10 +106,10 @@
         description: Number of top similar proteins to retrieve
 - step:
     name: deploy-NIM
-    image: docker.io/python:3.10
+    image: docker.io/python:3.12
     environment: pro-trial-prod-oci-vm-gpu-a10-1
     command:
-      - pip install valohai-utils transformers>=4.41 torch>=2.6.0
+      - pip install valohai-utils "transformers>=5.10.0,<6" "torch>=2.6.0"
       - python convert-model.py
       - apt-get update && apt-get install -y --no-install-recommends openssh-client ca-certificates && rm -rf /var/lib/apt/lists/*
       # prepare the ssh key (Add your private key as a Valohai input)
